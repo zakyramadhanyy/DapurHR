@@ -156,6 +156,10 @@ html:not(.js) .u-anim, html.no-motion .u-anim { opacity: 1; transform: none; }
 .cap i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-teal-100); color: var(--color-teal-800); }
 .cap:nth-child(3n+2) i { background: var(--color-orange-100); color: var(--color-orange-700); }
 .cap svg { width: 16px; height: 16px; }
+.c-logo-slider_track.-fwd { animation-direction: normal; animation-duration: 36s; }
+.client { display: inline-flex; align-items: center; justify-content: center; height: 80px; padding: 0 44px; }
+.client img { display: block; width: auto; max-width: none; mix-blend-mode: multiply; }
+.client:has(img[alt^="Pondok"]) img { mix-blend-mode: normal; }
 
 /* ---------- Pola kecil di teks dan kolom ---------- */
 .c-pattern { display: inline-block; }
@@ -563,6 +567,23 @@ html.no-motion .fa-tag { animation: none; }
           <li class="cap"><i><svg><use href="#i-chart"/></svg></i>Rekap kehadiran</li>
           <li class="cap"><i><svg><use href="#i-wallet"/></svg></i>Payroll per periode</li>
           <li class="cap"><i><svg><use href="#i-file"/></svg></i>Slip gaji digital</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2b. KLIEN ================= -->
+<section class="relative z-10 flex flex-col items-center gap-8 pb-12 sm:gap-10 sm:pb-24" id="klien" aria-labelledby="klien-judul">
+  <p class="u-label-mono c-split-mono text-center" data-mono id="klien-judul">Dipercaya oleh bisnis seperti</p>
+  <div class="w-full">
+    <div class="c-logo-slider">
+      <div class="c-logo-slider_track -fwd flex w-max" id="clients">
+        <ul class="flex shrink-0 items-center" aria-label="Klien DapurHR">
+          <li class="client"><img src="assets/clients/livera.png" alt="Livera" style="height: 44px" width="166" height="44" loading="lazy" decoding="async"></li>
+          <li class="client"><img src="assets/clients/gerakyuk.png" alt="Gerak Yuk" style="height: 64px" width="104" height="64" loading="lazy" decoding="async"></li>
+          <li class="client"><img src="assets/clients/chameleon.png" alt="Chameleon" style="height: 64px" width="75" height="64" loading="lazy" decoding="async"></li>
+          <li class="client"><img src="assets/clients/seafood-warisan.png" alt="Pondok Seafood Warisan" style="height: 76px; border-radius: 16px" width="76" height="76" loading="lazy" decoding="async"></li>
         </ul>
       </div>
     </div>
@@ -1228,6 +1249,14 @@ html.no-motion .fa-tag { animation: none; }
   (function () {
     const track = $1('#caps'); if (!track) return;
     const ul = track.firstElementChild, copy = ul.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); track.appendChild(copy);
+  })();
+
+  /* barisan klien: ulangi daftar sampai lebih lebar dari layar, lalu dua salinan agar gulir tanpa putus */
+  (function () {
+    const track = $1('#clients'); if (!track) return;
+    const ul = track.firstElementChild, base = Array.from(ul.children);
+    for (let n = 0; n < 2; n++) base.forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); ul.appendChild(c); });
+    const copy = ul.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.removeAttribute('aria-label'); track.appendChild(copy);
   })();
 
   /* ===== Kepala halaman: setelah dimuat ===== */
