@@ -909,6 +909,13 @@ html.has-layer { overflow: hidden; }
 select.bl-full { appearance: none; -webkit-appearance: none; padding: 0 40px 0 16px; background: var(--n-0) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23596b6b%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m6 9 6 6 6-6%22/%3E%3C/svg%3E") no-repeat right 16px center; }
 input[type=date].bl-full::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.6; }
 .s-AdminDaftarKaryawan [role="dialog"] select { appearance: none; -webkit-appearance: none; padding: 0 40px 0 16px !important; background: var(--n-0) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23596b6b%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m6 9 6 6 6-6%22/%3E%3C/svg%3E") no-repeat right 16px center !important; }
+.vw-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; padding: 24px 16px; border-top: 1px solid #DCE5E5; background: #fff; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 13px; color: #596B6B; }
+.vw-foot .vw-seg { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid #DCE5E5; border-radius: 999px; }
+.vw-foot a { display: inline-flex; align-items: center; height: 40px; padding: 0 24px; border-radius: 999px; font-weight: 700; color: #0C3636; text-decoration: none; }
+.vw-foot a:hover { background: #EFF8F8; }
+.vw-foot a[aria-current="page"] { background: #C04B29; color: #fff; }
+.vw-foot a.vw-home { font-weight: 600; color: #596B6B; }
+.vw-foot a:focus-visible { outline: 2px solid #0C3636; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -924,6 +931,7 @@ input[type=date].bl-full::-webkit-calendar-picker-indicator { cursor: pointer; o
   <span class="hint">Klik tombol, menu, dan link di layar untuk berpindah halaman</span>
 </div>
 <div id="stage"><div class="frame"><div id="screen"></div></div></div>
+<footer class="vw-foot" aria-label="Pilih tampilan prototype"><span>Lihat prototype sebagai</span><nav class="vw-seg" aria-label="Tampilan"><a href="DapurHR-Prototype-Admin.html" aria-current="page">Admin</a><a href="DapurHR-Prototype-Karyawan.html">Karyawan</a></nav><a class="vw-home" href="index.html">Kembali ke beranda</a></footer>
 <div id="layer" hidden><div id="pop" tabindex="-1"></div></div>
 
 <script>
